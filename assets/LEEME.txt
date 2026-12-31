@@ -1,0 +1,16 @@
+=========================================================
+CARPETA DE ARCHIVOS MULTIMEDIA (./assets/)
+=========================================================
+
+Coloca aquí tus archivos personalizados con estos nombres
+(o cambia los nombres fácilmente en la parte superior de script.js):
+
+1. foto1.jpg       -> Primera foto para la Polaroid #1
+2. foto2.jpg       -> Segunda foto para la Polaroid #2
+3. musica.mp3      -> Canción de fondo (se reproduce suave al abrir la carta)
+4. animacion1.gif  -> GIF o clip corto (.gif o .mp4) para el rincón animado
+   (Si usas .mp4, cambia "animacion1.gif" por "animacion1.mp4" en script.js)
+
+Nota: Mientras alguno de estos archivos no esté presente, la página
+mostrará automáticamente ilustraciones placeholder limpias en CSS/SVG
+para que puedas probar todo el diseño de inmediato.

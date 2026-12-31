@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#181a38" />
+  <title>Para ti en este 2027 ✨💌</title>
+
+  <!-- Icono de pestaña en SVG inline (estrellita pastel) para no depender de archivos externos -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2323254c'/%3E%3Cpath d='M32 10 L36.5 25.5 L52 30 L36.5 34.5 L32 50 L27.5 34.5 L12 30 L27.5 25.5 Z' fill='%23aee0ff'/%3E%3Ccircle cx='47' cy='17' r='3' fill='%23ffe6a7'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografías de Google Fonts: Quicksand (UI/cuerpo legible) y Caveat + Dancing Script (manuscritas cálidas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos principales con ruta relativa compatible con GitHub Pages -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="state-envelope">
+  <!-- =========================================================
+       CAPAS DE AMBIENTE Y CIELO (ANTES Y DESPUÉS DE ABRIR)
+       ========================================================= -->
+  <div class="sky-backdrop night-backdrop" aria-hidden="true"></div>
+  <div class="sky-backdrop dawn-backdrop" aria-hidden="true"></div>
+
+  <!-- Canvas para estrellas titilantes, partículas suaves y destellos de Año Nuevo -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nubes translúcidas estilo dreamcore flotando suavemente -->
+  <div class="dream-clouds" aria-hidden="true">
+    <svg class="dream-cloud cloud-1" viewBox="0 0 320 120" fill="none">
+      <path
+        d="M52 96H266C288 96 304 81 304 62C304 44 289 30 270 29C263 13 245 4 225 7C209 -3 184 -1 171 13C155 4 132 8 122 24C102 20 82 32 78 50C54 50 35 67 35 86C35 92 42 96 52 96Z"
+        fill="currentColor"
+      />
+    </svg>
+    <svg class="dream-cloud cloud-2" viewBox="0 0 280 110" fill="none">
+      <path
+        d="M42 88H234C254 88 268 75 268 58C268 42 254 29 237 29C230 14 214 6 196 9C181 0 160 3 149 16C133 9 113 14 105 28C88 26 72 37 69 52C48 53 32 67 32 81C32 85 36 88 42 88Z"
+        fill="currentColor"
+      />
+    </svg>
+    <svg class="dream-cloud cloud-3" viewBox="0 0 300 115" fill="none">
+      <path
+        d="M48 92H250C271 92 286 78 286 60C286 43 272 30 254 29C247 13 230 4 211 8C196 -2 173 1 160 15C145 7 123 11 114 26C95 23 77 34 74 51C52 51 35 67 35 84C35 89 40 92 48 92Z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+
+  <!-- Stickers temáticos flotantes suaves (visibles al abrir la carta: nubecitas, estrellas, huellitas de mapache) -->
+  <div class="floating-stickers" id="floating-stickers" aria-hidden="true">
+    <!-- Nubecita Cinnamoroll -->
+    <span class="ambient-sticker st-1">
+      <svg viewBox="0 0 64 44" width="38" height="26">
+        <path d="M16 34H49C55 34 60 29 60 23C60 17 55 13 49 13C47 6 40 2 33 4C27 0 19 3 16 10C9 10 4 15 4 22C4 29 9 34 16 34Z" fill="#d9f0ff" fill-opacity="0.7"/>
+      </svg>
+    </span>
+    <!-- Huellita de mapache 1 -->
+    <span class="ambient-sticker st-2">
+      <svg viewBox="0 0 40 40" width="24" height="24">
+        <ellipse cx="20" cy="26" rx="8" ry="6.5" fill="#e5d9f7" fill-opacity="0.6"/>
+        <circle cx="10.5" cy="17" r="3" fill="#e5d9f7" fill-opacity="0.6"/>
+        <circle cx="16.8" cy="13" r="3" fill="#e5d9f7" fill-opacity="0.6"/>
+        <circle cx="23.5" cy="13" r="3" fill="#e5d9f7" fill-opacity="0.6"/>
+        <circle cx="29.5" cy="17" r="3" fill="#e5d9f7" fill-opacity="0.6"/>
+      </svg>
+    </span>
+    <!-- Estrellita dorada -->
+    <span class="ambient-sticker st-3">
+      <svg viewBox="0 0 36 36" width="22" height="22">
+        <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5Z" fill="#ffe7a8" fill-opacity="0.75"/>
+      </svg>
+    </span>
+    <!-- Nubecita con orejitas -->
+    <span class="ambient-sticker st-4">
+      <svg viewBox="0 0 72 44" width="42" height="26">
+        <ellipse cx="14" cy="24" rx="10" ry="5" transform="rotate(-18 14 24)" fill="#cbe9ff" fill-opacity="0.65"/>
+        <ellipse cx="58" cy="24" rx="10" ry="5" transform="rotate(18 58 24)" fill="#cbe9ff" fill-opacity="0.65"/>
+        <ellipse cx="36" cy="22" rx="16" ry="12" fill="#eef8ff" fill-opacity="0.7"/>
+      </svg>
+    </span>
+    <!-- Huellita de mapache 2 -->
+    <span class="ambient-sticker st-5">
+      <svg viewBox="0 0 40 40" width="22" height="22">
+        <ellipse cx="20" cy="26" rx="8" ry="6.5" fill="#cde8ff" fill-opacity="0.55"/>
+        <circle cx="10.5" cy="17" r="3" fill="#cde8ff" fill-opacity="0.55"/>
+        <circle cx="16.8" cy="13" r="3" fill="#cde8ff" fill-opacity="0.55"/>
+        <circle cx="23.5" cy="13" r="3" fill="#cde8ff" fill-opacity="0.55"/>
+        <circle cx="29.5" cy="17" r="3" fill="#cde8ff" fill-opacity="0.55"/>
+      </svg>
+    </span>
+    <!-- Estrellita celeste -->
+    <span class="ambient-sticker st-6">
+      <svg viewBox="0 0 36 36" width="20" height="20">
+        <path d="M18 3L21 15L33 18L21 21L18 33L15 21L3 18L15 15Z" fill="#b8e3ff" fill-opacity="0.75"/>
+      </svg>
+    </span>
+  </div>
+
+  <!-- Capa para chispitas y estrellitas al tocar cualquier parte vacía del fondo -->
+  <div id="click-sparkles-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       REPRODUCTOR DE MÚSICA MINIMALISTA (FLOTANTE)
+       Conectado a ./assets/musica.mp3
+       ========================================================= -->
+  <aside class="music-widget" id="music-widget" aria-label="Reproductor de música de fondo">
+    <audio id="bg-music" preload="metadata" loop></audio>
+
+    <div class="music-pill">
+      <!-- Botón Play/Pause con mini vinilo giratorio pastel -->
+      <button
+        type="button"
+        class="music-play-btn"
+        id="music-toggle-btn"
+        aria-label="Reproducir música"
+        title="Reproducir / Pausar música"
+      >
+        <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+          <span class="vinyl-grooves"></span>
+          <span class="vinyl-label"></span>
+        </span>
+        <span class="play-state-icon" id="play-state-icon" aria-hidden="true">
+          <!-- Icono Play -->
+          <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14">
+            <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor" />
+          </svg>
+          <!-- Icono Pause -->
+          <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14">
+            <path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z" fill="currentColor" />
+          </svg>
+        </span>
+      </button>
+
+      <!-- Texto / estado de la canción -->
+      <div class="music-meta">
+        <span class="music-title" id="music-title">Melodía 2027 ♪</span>
+        <span class="music-status" id="music-status">Toca para escuchar</span>
+      </div>
+
+      <!-- Botón para mostrar/ocultar deslizador de volumen en móvil -->
+      <button
+        type="button"
+        class="volume-toggle-btn"
+        id="volume-toggle-btn"
+        aria-label="Ajustar volumen"
+        aria-expanded="false"
+        title="Volumen"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path class="vol-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="vol-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- Control de volumen suave -->
+      <div class="volume-drawer" id="volume-drawer">
+        <input
+          type="range"
+          id="volume-slider"
+          class="volume-slider"
+          min="0"
+          max="1"
+          step="0.02"
+          value="0.4"
+          aria-label="Volumen de la música"
+        />
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       ESTADO 1: PANTALLA DEL SOBRE CERRADO (ANTES DE ABRIR)
+       ========================================================= -->
+  <main class="app-shell">
+    <section class="envelope-stage" id="envelope-stage" aria-labelledby="envelope-heading">
+      <div class="year-pill">
+        <span class="sparkle-dot">✦</span>
+        <span>31 Dic · Rumbo al 2027</span>
+        <span class="sparkle-dot">✦</span>
+      </div>
+
+      <h1 class="envelope-heading" id="envelope-heading">
+        Tienes una cartita para empezar el 2027
+      </h1>
+      <p class="envelope-subtext">
+        Hecha con mucho cariño especialmente para ti ✨
+      </p>
+
+      <!-- Contenedor interactivo del sobre + mapache asomándose -->
+      <div
+        class="envelope-scene"
+        id="envelope-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="Toca el sobre para abrir tu carta de Año Nuevo 2027"
+      >
+        <!-- Sombra suave flotante debajo del sobre -->
+        <div class="envelope-floor-shadow" aria-hidden="true"></div>
+
+        <!-- Detalle tierno: Mapache curioso asomándose detrás de la esquina del sobre -->
+        <div class="peeking-raccoon" aria-hidden="true">
+          <svg viewBox="0 0 130 95" width="108" height="79">
+            <!-- Cola rayada asomándose a un ladito -->
+            <g class="raccoon-tail-peek">
+              <path d="M98 72 C118 66, 126 48, 115 38 C105 30, 93 44, 92 60 Z" fill="#8f8b9e" />
+              <path d="M104 45 C111 45, 116 50, 116 55 L100 57 C99 52, 101 47, 104 45 Z" fill="#4a4659" />
+              <path d="M97 62 L111 61 C108 66, 103 69, 97 70 Z" fill="#4a4659" />
+            </g>
+            <!-- Orejitas redondeadas -->
+            <circle cx="38" cy="30" r="12" fill="#6b677a" />
+            <circle cx="38" cy="30" r="7" fill="#f5dce6" />
+            <circle cx="82" cy="30" r="12" fill="#6b677a" />
+            <circle cx="82" cy="30" r="7" fill="#f5dce6" />
+            <!-- Cabeza del mapache -->
+            <ellipse cx="60" cy="49" rx="31" ry="25" fill="#9d99ad" />
+            <!-- Franjas claras de la carita -->
+            <path d="M33 43 C40 34, 52 36, 56 44 C52 54, 38 56, 31 49 Z" fill="#eef2fa" />
+            <path d="M87 43 C80 34, 68 36, 64 44 C68 54, 82 56, 89 49 Z" fill="#eef2fa" />
+            <!-- Antifaz oscuro clásico de mapache -->
+            <ellipse cx="45" cy="48" rx="11.5" ry="8" transform="rotate(-8 45 48)" fill="#433f52" />
+            <ellipse cx="75" cy="48" rx="11.5" ry="8" transform="rotate(8 75 48)" fill="#433f52" />
+            <!-- Ojitos brillantes -->
+            <circle cx="46" cy="48" r="3.6" fill="#1e1b29" />
+            <circle cx="47.3" cy="46.7" r="1.4" fill="#ffffff" />
+            <circle cx="74" cy="48" r="3.6" fill="#1e1b29" />
+            <circle cx="75.3" cy="46.7" r="1.4" fill="#ffffff" />
+            <!-- Mejillas sonrojadas pastel -->
+            <ellipse cx="37" cy="56" rx="4.5" ry="2.6" fill="#ffb8cc" fill-opacity="0.8" />
+            <ellipse cx="83" cy="56" rx="4.5" ry="2.6" fill="#ffb8cc" fill-opacity="0.8" />
+            <!-- Hocico blanco y naricita -->
+            <ellipse cx="60" cy="54" rx="9.5" ry="7" fill="#f7f9fd" />
+            <ellipse cx="60" cy="51.5" rx="3.5" ry="2.5" fill="#3a3647" />
+            <path d="M56.5 55.5 Q60 58.5 63.5 55.5" stroke="#4a4559" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <!-- Gorrito/estrellita celeste Cinnamoroll en la cabeza -->
+            <path d="M60 12 L63 20 L71 21 L65 26 L67 34 L60 29.5 L53 34 L55 26 L49 21 L57 20 Z" fill="#aee0ff" stroke="#ffffff" stroke-width="1.2" />
+            <!-- Patitas apoyadas sobre el borde superior del sobre -->
+            <ellipse cx="41" cy="72" rx="8" ry="5.5" fill="#524e63" />
+            <ellipse cx="79" cy="72" rx="8" ry="5.5" fill="#524e63" />
+          </svg>
+        </div>
+
+        <!-- Sobre 3D en CSS -->
+        <div class="envelope-3d" id="envelope-3d">
+          <!-- Fondo interno del sobre -->
+          <div class="envelope-back"></div>
+
+          <!-- Hoja de carta asomándose desde adentro (se desliza hacia arriba al abrir) -->
+          <div class="envelope-letter-sheet" aria-hidden="true">
+            <div class="mini-sheet-header">
+              <span class="mini-cloud-badge">☁ 2027 ☁</span>
+            </div>
+            <p class="mini-sheet-title">Para mi mejor amiga ✨</p>
+            <div class="mini-sheet-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Bolsillo frontal del sobre (pliegues izquierdo, derecho e inferior) -->
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="pocket-side pocket-left"></div>
+            <div class="pocket-side pocket-right"></div>
+            <div class="pocket-bottom">
+              <!-- Pequeño bordado/detalle pastel en la esquina del sobre -->
+              <div class="envelope-corner-stamp">
+                <span>☁</span>
+                <span>2027</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solapa superior 3D que gira al abrir -->
+          <div class="envelope-flap" id="envelope-flap" aria-hidden="true">
+            <div class="flap-front"></div>
+            <div class="flap-back"></div>
+          </div>
+
+          <!-- Sello decorativo inspirado en Cinnamoroll (celeste pastel, blanco, orejitas suaves de nube) -->
+          <div class="cinnamoroll-seal" id="envelope-seal" aria-hidden="true">
+            <svg viewBox="0 0 88 88" width="74" height="74">
+              <!-- Base del sello tipo lacre nube celeste pastel -->
+              <circle cx="44" cy="44" r="34" fill="#9ed6ff" />
+              <circle cx="44" cy="44" r="29.5" fill="#bce4ff" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3" />
+              <!-- Mini nubecita/perrito estilo Cinnamoroll con orejitas largas suaves -->
+              <!-- Orejitas caídas suaves -->
+              <ellipse cx="22" cy="46" rx="11" ry="5.5" transform="rotate(-24 22 46)" fill="#ffffff" />
+              <ellipse cx="66" cy="46" rx="11" ry="5.5" transform="rotate(24 66 46)" fill="#ffffff" />
+              <!-- Carita blanca esponjosa -->
+              <ellipse cx="44" cy="44" rx="16.5" ry="13.5" fill="#ffffff" />
+              <!-- Ojitos celestes tiernos -->
+              <ellipse cx="37.5" cy="44" rx="2.1" ry="2.7" fill="#599fd6" />
+              <ellipse cx="50.5" cy="44" rx="2.1" ry="2.7" fill="#599fd6" />
+              <!-- Mejillas rosaditas -->
+              <ellipse cx="33.5" cy="47.8" rx="3.4" ry="2" fill="#ffb7cc" />
+              <ellipse cx="54.5" cy="47.8" rx="3.4" ry="2" fill="#ffb7cc" />
+              <!-- Boquita tierna en w -->
+              <path d="M41 46.5 Q42.5 48.5 44 46.8 Q45.5 48.5 47 46.5" stroke="#6aa6d8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              <!-- Moñito/estrellita arriba -->
+              <path d="M44 22 L45.8 27 L51 28.5 L45.8 30.2 L44 35 L42.2 30.2 L37 28.5 L42.2 27 Z" fill="#fff3b8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón accesible adicional para abrir el sobre -->
+      <button type="button" class="open-cta-btn" id="open-envelope-btn">
+        <span>Abrir mi cartita</span>
+        <span class="cta-sparkle" aria-hidden="true">✨</span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         ESTADO 2: EXPERIENCIA DE LA CARTA ABIERTA
+         ========================================================= -->
+    <section class="letter-experience" id="letter-experience" aria-hidden="true" hidden>
+      <!-- Encabezado suave de bienvenida 2027 -->
+      <header class="experience-header">
+        <div class="dawn-badge">
+          <span>☁</span>
+          <span>Feliz Año Nuevo 2027</span>
+          <span>✨</span>
+        </div>
+      </header>
+
+      <!-- 1. LA CARTA PRINCIPAL -->
+      <article class="letter-paper" id="letter-paper" aria-label="Carta de Año Nuevo">
+        <!-- Decoración superior estilo papelería pastel Cinnamoroll -->
+        <div class="paper-top-trim" aria-hidden="true">
+          <span class="trim-line"></span>
+          <span class="trim-cloud">
+            <svg viewBox="0 0 80 42" width="54" height="28">
+              <ellipse cx="16" cy="24" rx="11" ry="5" transform="rotate(-18 16 24)" fill="#bce3ff" />
+              <ellipse cx="64" cy="24" rx="11" ry="5" transform="rotate(18 64 24)" fill="#bce3ff" />
+              <path d="M25 32H55C61 32 65 28 65 22C65 17 61 13 56 13C54 7 47 4 41 6C35 3 27 6 25 12C19 12 15 17 15 22C15 28 19 32 25 32Z" fill="#e8f6ff" stroke="#9ed4ff" stroke-width="1.5"/>
+              <circle cx="34" cy="21" r="1.6" fill="#5b9bd1"/>
+              <circle cx="46" cy="21" r="1.6" fill="#5b9bd1"/>
+              <ellipse cx="31" cy="24" rx="2.5" ry="1.4" fill="#ffb8cc"/>
+              <ellipse cx="49" cy="24" rx="2.5" ry="1.4" fill="#ffb8cc"/>
+            </svg>
+          </span>
+          <span class="trim-line"></span>
+        </div>
+
+        <div class="letter-meta-row">
+          <span class="letter-date" id="letter-date">1 de enero de 2027</span>
+          <span class="letter-stamp-tag">✦ Para mi mejor amiga</span>
+        </div>
+
+        <!-- Saludo manuscrito (editable en script.js) -->
+        <h2 class="letter-greeting" id="letter-greeting">
+          Querida mejor amiga,
+        </h2>
+
+        <!-- Cuerpo de la carta: se rellena desde CONFIG.carta en script.js con aparición suave por párrafos -->
+        <div class="letter-body" id="letter-body">
+          <p class="letter-paragraph">
+            Si estás leyendo esto, significa que oficialmente estamos empezando un nuevo año juntas: ¡bienvenido 2027! No quería dejar pasar esta noche sin escribirte algo especial para agradecerte por ser mi lugar seguro, mi cómplice de risas y la persona que hace que hasta los días más grises se sientan suaves y bonitos.
+          </p>
+          <p class="letter-paragraph">
+            Gracias por cada charla interminable, por cada meme enviado a cualquier hora, por escucharme siempre sin juzgar y por todos los recuerdos hermosos que coleccionamos durante el año que se va.
+          </p>
+          <p class="letter-paragraph">
+            Para este 2027 te deseo noches tranquilas, sueños cumplidos, muchas aventuras nuevas y momentos que te hagan sonreír tanto que te duelan las mejillas. Pase lo que pase, aquí voy a estar siempre caminando a tu lado.
+          </p>
+        </div>
+
+        <!-- Despedida y firma manuscrita -->
+        <div class="letter-footer">
+          <p class="letter-closing" id="letter-closing">Con todo mi cariño,</p>
+          <p class="letter-signature" id="letter-signature">Tu mejor amiga / amigo ✨</p>
+        </div>
+
+        <!-- Postdata tierna -->
+        <div class="letter-ps" id="letter-ps">
+          <span class="ps-icon" aria-hidden="true">🐾</span>
+          <p id="letter-ps-text">
+            P.D.: Desliza un poquito más abajo… guardé un par de fotitos y un mapachito con mensajes secretos para ti.
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. SECCIÓN DE FOTOS TIPO POLAROID (2 FOTOS INTERACTIVAS) -->
+      <section class="memories-section reveal-block" aria-labelledby="memories-title">
+        <div class="section-header">
+          <h2 class="section-title" id="memories-title">Nuestros recuerdos favoritos</h2>
+          <p class="section-subtitle">
+            Toca cada Polaroid para voltearla y leer su notita secreta detrás ↺
+          </p>
+        </div>
+
+        <div class="polaroid-desk">
+          <!-- POLAROID 1 (./assets/foto1.jpg) -->
+          <div
+            class="polaroid-wrapper tilt-left"
+            id="polaroid-card-1"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Polaroid 1: toca para voltear y leer el mensaje secreto"
+          >
+            <div class="polaroid-inner">
+              <!-- Frente de la Polaroid 1 -->
+              <div class="polaroid-face polaroid-front">
+                <!-- Cinta adhesiva washi tape en CSS -->
+                <span class="washi-tape tape-sky" aria-hidden="true"></span>
+
+                <div class="polaroid-photo-box" id="photo-box-1">
+                  <img
+                    src="./assets/foto1.jpg"
+                    alt="Nuestro recuerdo especial 1"
+                    class="polaroid-img"
+                    id="polaroid-img-1"
+                    loading="lazy"
+                  />
+                  <!-- Placeholder visual limpio en SVG/CSS si ./assets/foto1.jpg aún no existe -->
+                  <div class="photo-placeholder" id="placeholder-foto-1" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" class="placeholder-svg">
+                      <defs>
+                        <linearGradient id="phGrad1" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#2b3363" />
+                          <stop offset="55%" stop-color="#536ba6" />
+                          <stop offset="100%" stop-color="#a8d8ff" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="240" height="240" fill="url(#phGrad1)" />
+                      <!-- Estrellitas y luna -->
+                      <circle cx="182" cy="54" r="20" fill="#fff3c4" />
+                      <circle cx="190" cy="48" r="18" fill="#41538a" />
+                      <path d="M56 44L59 53L68 56L59 59L56 68L53 59L44 56L53 53Z" fill="#ffe7a8" />
+                      <path d="M132 34L134 40L140 42L134 44L132 50L130 44L124 42L130 40Z" fill="#d9f0ff" />
+                      <!-- Nubecitas suaves estilo Cinnamoroll -->
+                      <ellipse cx="64" cy="158" rx="44" ry="22" fill="#e6f4ff" fill-opacity="0.45" />
+                      <ellipse cx="176" cy="166" rx="48" ry="22" fill="#f3e1ff" fill-opacity="0.45" />
+                      <!-- Nubecita central con orejitas -->
+                      <ellipse cx="86" cy="128" rx="18" ry="8" transform="rotate(-20 86 128)" fill="#ffffff" />
+                      <ellipse cx="154" cy="128" rx="18" ry="8" transform="rotate(20 154 128)" fill="#ffffff" />
+                      <ellipse cx="120" cy="124" rx="26" ry="20" fill="#ffffff" />
+                      <circle cx="111" cy="123" r="2.6" fill="#599fd6" />
+                      <circle cx="129" cy="123" r="2.6" fill="#599fd6" />
+                      <ellipse cx="105" cy="128" rx="4.2" ry="2.4" fill="#ffb7cc" />
+                      <ellipse cx="135" cy="128" rx="4.2" ry="2.4" fill="#ffb7cc" />
+                      <path d="M116 127 Q120 131 124 127" stroke="#599fd6" stroke-width="2" fill="none" stroke-linecap="round" />
+                    </svg>
+                    <span class="placeholder-badge">Coloca aquí ./assets/foto1.jpg</span>
+                  </div>
+                </div>
+
+                <div class="polaroid-caption-wrap">
+                  <p class="polaroid-caption" id="polaroid-caption-1">
+                    Uno de mis días favoritos contigo ✨
+                  </p>
+                  <div class="polaroid-subrow">
+                    <span class="polaroid-date" id="polaroid-date-1">Recuerdo · 2026</span>
+                    <span class="flip-hint-pill" aria-hidden="true">Voltear ↺</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reverso de la Polaroid 1 (Mensaje secreto) -->
+              <div class="polaroid-face polaroid-back">
+                <span class="washi-tape tape-sky" aria-hidden="true"></span>
+                <div class="polaroid-back-paper">
+                  <div class="back-stamp" aria-hidden="true">☁ 2027</div>
+                  <p class="polaroid-secret-title">Recuerdo secreto #1</p>
+                  <p class="polaroid-secret-text" id="polaroid-secret-1">
+                    Cada vez que veo este recuerdo me acuerdo de cuánto nos reímos ese día. Prometo que en el 2027 vamos a sumar diez veces más fotos así. 💙
+                  </p>
+                  <span class="back-return-hint">Toca para ver la foto ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POLAROID 2 (./assets/foto2.jpg) -->
+          <div
+            class="polaroid-wrapper tilt-right"
+            id="polaroid-card-2"
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Polaroid 2: toca para voltear y leer el mensaje secreto"
+          >
+            <div class="polaroid-inner">
+              <!-- Frente de la Polaroid 2 -->
+              <div class="polaroid-face polaroid-front">
+                <!-- Cinta adhesiva washi tape lavanda/rosa en CSS -->
+                <span class="washi-tape tape-lavender" aria-hidden="true"></span>
+
+                <div class="polaroid-photo-box" id="photo-box-2">
+                  <img
+                    src="./assets/foto2.jpg"
+                    alt="Nuestro recuerdo especial 2"
+                    class="polaroid-img"
+                    id="polaroid-img-2"
+                    loading="lazy"
+                  />
+                  <!-- Placeholder visual limpio en SVG/CSS si ./assets/foto2.jpg aún no existe -->
+                  <div class="photo-placeholder" id="placeholder-foto-2" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" class="placeholder-svg">
+                      <defs>
+                        <linearGradient id="phGrad2" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#332854" />
+                          <stop offset="55%" stop-color="#6b5699" />
+                          <stop offset="100%" stop-color="#f3c6e3" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="240" height="240" fill="url(#phGrad2)" />
+                      <!-- Fuegos artificiales pastel minimalistas -->
+                      <g stroke="#ffe6a7" stroke-width="2" stroke-linecap="round">
+                        <line x1="62" y1="42" x2="62" y2="58" />
+                        <line x1="54" y1="50" x2="70" y2="50" />
+                        <line x1="56" y1="44" x2="68" y2="56" />
+                        <line x1="68" y1="44" x2="56" y2="56" />
+                      </g>
+                      <g stroke="#bde4ff" stroke-width="2" stroke-linecap="round">
+                        <line x1="180" y1="48" x2="180" y2="66" />
+                        <line x1="171" y1="57" x2="189" y2="57" />
+                        <line x1="174" y1="51" x2="186" y2="63" />
+                        <line x1="186" y1="51" x2="174" y2="63" />
+                      </g>
+                      <!-- Mapachito tierno celebrando -->
+                      <circle cx="96" cy="104" r="12" fill="#6b677a" />
+                      <circle cx="96" cy="104" r="7" fill="#f5dce6" />
+                      <circle cx="144" cy="104" r="12" fill="#6b677a" />
+                      <circle cx="144" cy="104" r="7" fill="#f5dce6" />
+                      <ellipse cx="120" cy="126" rx="34" ry="27" fill="#9d99ad" />
+                      <ellipse cx="104" cy="126" rx="12" ry="8.5" transform="rotate(-8 104 126)" fill="#433f52" />
+                      <ellipse cx="136" cy="126" rx="12" ry="8.5" transform="rotate(8 136 126)" fill="#433f52" />
+                      <circle cx="105" cy="126" r="3.6" fill="#ffffff" />
+                      <circle cx="135" cy="126" r="3.6" fill="#ffffff" />
+                      <ellipse cx="120" cy="133" rx="10" ry="7.5" fill="#f7f9fd" />
+                      <ellipse cx="120" cy="130" rx="3.8" ry="2.6" fill="#3a3647" />
+                      <path d="M116 135 Q120 138.5 124 135" stroke="#4a4559" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                      <ellipse cx="95" cy="135" rx="4.8" ry="2.8" fill="#ffb8cc" />
+                      <ellipse cx="145" cy="135" rx="4.8" ry="2.8" fill="#ffb8cc" />
+                    </svg>
+                    <span class="placeholder-badge">Coloca aquí ./assets/foto2.jpg</span>
+                  </div>
+                </div>
+
+                <div class="polaroid-caption-wrap">
+                  <p class="polaroid-caption" id="polaroid-caption-2">
+                    Cómplices hoy y siempre 🦝💫
+                  </p>
+                  <div class="polaroid-subrow">
+                    <span class="polaroid-date" id="polaroid-date-2">Rumbo al · 2027</span>
+                    <span class="flip-hint-pill" aria-hidden="true">Voltear ↺</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reverso de la Polaroid 2 (Mensaje secreto) -->
+              <div class="polaroid-face polaroid-back">
+                <span class="washi-tape tape-lavender" aria-hidden="true"></span>
+                <div class="polaroid-back-paper">
+                  <div class="back-stamp" aria-hidden="true">🐾 2027</div>
+                  <p class="polaroid-secret-title">Recuerdo secreto #2</p>
+                  <p class="polaroid-secret-text" id="polaroid-secret-2">
+                    Gracias por estar en las buenas, en las caóticas y en las inolvidables. Nuestra amistad es mi regalo favorito de todos los años. ✨
+                  </p>
+                  <span class="back-return-hint">Toca para ver la foto ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ESPACIO PARA GIFS / CLIPS ANIMADOS -->
+      <section class="clips-section reveal-block" aria-labelledby="clips-title">
+        <div class="section-header">
+          <h2 class="section-title" id="clips-title">Un rinconcito en movimiento</h2>
+          <p class="section-subtitle" id="clips-subtitle">
+            Nuestra vibra oficial para recibir el 2027 ✨
+          </p>
+        </div>
+
+        <!-- Contenedor generado/actualizado desde CONFIG.animaciones en script.js (soporta 1 o 2 GIFs / MP4) -->
+        <div class="clips-grid" id="clips-grid">
+          <figure class="clip-card">
+            <div class="clip-window">
+              <img
+                src="./assets/animacion1.gif"
+                alt="Animación especial de Año Nuevo"
+                class="clip-media"
+                id="default-clip-img"
+                loading="lazy"
+              />
+              <!-- Placeholder animado limpio en SVG/CSS por si animacion1.gif o .mp4 aún no está en ./assets/ -->
+              <div class="clip-placeholder" id="default-clip-placeholder">
+                <svg viewBox="0 0 320 185" class="clip-placeholder-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="clipSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#22254a" />
+                      <stop offset="100%" stop-color="#48548c" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="320" height="185" rx="14" fill="url(#clipSky)" />
+                  <!-- Estrellitas que titilan con CSS -->
+                  <g class="svg-twinkle-group">
+                    <path d="M52 36L54.5 43.5L62 46L54.5 48.5L52 56L49.5 48.5L42 46L49.5 43.5Z" fill="#ffe7a8" />
+                    <path d="M268 32L270.5 39.5L278 42L270.5 44.5L268 52L265.5 44.5L258 42L265.5 39.5Z" fill="#bde4ff" />
+                    <circle cx="160" cy="26" r="3" fill="#ffd6e8" />
+                  </g>
+                  <!-- Texto 2027 luminoso -->
+                  <text x="160" y="64" text-anchor="middle" fill="#fff5d6" font-family="Quicksand, sans-serif" font-weight="700" font-size="22" letter-spacing="3">✦ 2027 ✦</text>
+                  <!-- Nubecita estilo Cinnamoroll flotando a la izquierda -->
+                  <g class="svg-bob-left">
+                    <ellipse cx="86" cy="122" rx="14" ry="6" transform="rotate(-18 86 122)" fill="#ffffff" />
+                    <ellipse cx="138" cy="122" rx="14" ry="6" transform="rotate(18 138 122)" fill="#ffffff" />
+                    <ellipse cx="112" cy="118" rx="21" ry="16" fill="#ffffff" />
+                    <circle cx="105" cy="117" r="2.2" fill="#599fd6" />
+                    <circle cx="119" cy="117" r="2.2" fill="#599fd6" />
+                    <ellipse cx="100" cy="121" rx="3.4" ry="1.8" fill="#ffb8cc" />
+                    <ellipse cx="124" cy="121" rx="3.4" ry="1.8" fill="#ffb8cc" />
+                  </g>
+                  <!-- Corazoncito / estrellita en medio -->
+                  <path class="svg-pulse-star" d="M160 98L163 106L171 109L163 112L160 120L157 112L149 109L157 106Z" fill="#ffe6a7" />
+                  <!-- Mapachito flotando a la derecha -->
+                  <g class="svg-bob-right">
+                    <circle cx="194" cy="103" r="8" fill="#6b677a" />
+                    <circle cx="226" cy="103" r="8" fill="#6b677a" />
+                    <ellipse cx="210" cy="118" rx="22" ry="17" fill="#9d99ad" />
+                    <ellipse cx="200" cy="118" rx="8" ry="5.5" fill="#433f52" />
+                    <ellipse cx="220" cy="118" rx="8" ry="5.5" fill="#433f52" />
+                    <circle cx="201" cy="118" r="2.3" fill="#ffffff" />
+                    <circle cx="219" cy="118" r="2.3" fill="#ffffff" />
+                    <ellipse cx="210" cy="123" rx="6.5" ry="4.8" fill="#f7f9fd" />
+                    <circle cx="210" cy="121" r="2.1" fill="#3a3647" />
+                  </g>
+                </svg>
+                <span class="placeholder-badge">Espacio para ./assets/animacion1.gif o .mp4</span>
+              </div>
+            </div>
+            <figcaption class="clip-caption" id="default-clip-caption">
+              Brindando por todo lo bonito que se viene 🥂✨
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6. CIERRE Y BOTONES DE "MÁS DESTELLOS" Y "VOLVER A VER EL SOBRE" -->
+      <footer class="closing-footer reveal-block">
+        <div class="closing-card">
+          <p class="closing-wish" id="closing-wish">
+            Que este 2027 nos encuentre siempre riendo juntas 🌙💙
+          </p>
+          <p class="closing-tip">
+            Tip secreto: toca cualquier parte vacía del cielo para crear estrellitas, o saluda al mapachito en la esquina inferior.
+          </p>
+
+          <div class="closing-actions">
+            <button type="button" class="sparkle-burst-btn" id="extra-sparkles-btn">
+              <span>🎆</span>
+              <span>Lanzar destellos 2027</span>
+            </button>
+
+            <button type="button" class="replay-envelope-btn" id="replay-envelope-btn">
+              <span>💌</span>
+              <span>Volver a ver el sobre</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       4. STICKER INTERACTIVO (MAPACHE + NUBECITA CINNAMOROLL)
+       Easter egg en la esquina con globito de mensajes aleatorios
+       ========================================================= -->
+  <div class="mascot-corner" id="mascot-corner" hidden>
+    <!-- Globito de diálogo -->
+    <div class="mascot-bubble" id="mascot-bubble" role="status" aria-live="polite" hidden>
+      <p class="mascot-bubble-text" id="mascot-bubble-text">
+        ¡Feliz 2027! Tócame para otro mensajito secreto ✨
+      </p>
+      <button
+        type="button"
+        class="mascot-bubble-close"
+        id="mascot-bubble-close"
+        aria-label="Cerrar globito"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Botón personaje: Mapachito abrazando una nubecita estilo Cinnamoroll -->
+    <button
+      type="button"
+      class="mascot-sticker-btn"
+      id="mascot-btn"
+      aria-label="Toca al mapachito con su nube para recibir un mensaje sorpresa"
+      title="¡Tócame! Tengo un mensajito secreto ✨"
+    >
+      <span class="mascot-ping" aria-hidden="true">✦</span>
+      <svg viewBox="0 0 110 110" width="76" height="76" class="mascot-svg" aria-hidden="true">
+        <!-- Nubecita base celeste pastel -->
+        <path
+          d="M22 96H88C97 96 103 90 103 82C103 75 97 69 90 69C87 62 80 58 72 60C66 54 55 55 49 61C41 58 31 62 28 69C19 69 13 75 13 83C13 90 16 96 22 96Z"
+          fill="#cbe9ff"
+          stroke="#ffffff"
+          stroke-width="2.5"
+        />
+        <!-- Orejitas de gorrito estilo Cinnamoroll -->
+        <ellipse cx="22" cy="48" rx="14" ry="6.5" transform="rotate(-28 22 48)" fill="#e8f6ff" stroke="#ffffff" stroke-width="2" />
+        <ellipse cx="88" cy="48" rx="14" ry="6.5" transform="rotate(28 88 48)" fill="#e8f6ff" stroke="#ffffff" stroke-width="2" />
+        <!-- Orejitas del mapache -->
+        <circle cx="35" cy="30" r="10.5" fill="#6b677a" />
+        <circle cx="35" cy="30" r="6" fill="#ffd9e8" />
+        <circle cx="75" cy="30" r="10.5" fill="#6b677a" />
+        <circle cx="75" cy="30" r="6" fill="#ffd9e8" />
+        <!-- Cabeza del mapache -->
+        <ellipse cx="55" cy="50" rx="28" ry="23" fill="#9d99ad" />
+        <!-- Gorrito nubecita celeste arriba -->
+        <path d="M35 33 C40 22, 70 22, 75 33 C67 36, 43 36, 35 33 Z" fill="#aee0ff" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Antifaz de mapache -->
+        <ellipse cx="42" cy="50" rx="10.5" ry="7.5" transform="rotate(-8 42 50)" fill="#433f52" />
+        <ellipse cx="68" cy="50" rx="10.5" ry="7.5" transform="rotate(8 68 50)" fill="#433f52" />
+        <!-- Ojitos brillantes -->
+        <circle cx="43" cy="50" r="3.4" fill="#1d1a27" />
+        <circle cx="44.2" cy="48.8" r="1.4" fill="#ffffff" />
+        <circle cx="67" cy="50" r="3.4" fill="#1d1a27" />
+        <circle cx="68.2" cy="48.8" r="1.4" fill="#ffffff" />
+        <!-- Mejillas rosadas -->
+        <ellipse cx="34" cy="57.5" rx="4.2" ry="2.4" fill="#ffb7cc" />
+        <ellipse cx="76" cy="57.5" rx="4.2" ry="2.4" fill="#ffb7cc" />
+        <!-- Hocico y sonrisa -->
+        <ellipse cx="55" cy="56" rx="9" ry="6.5" fill="#ffffff" />
+        <ellipse cx="55" cy="53.5" rx="3.2" ry="2.3" fill="#3a3647" />
+        <path d="M51.5 57.5 Q55 60.8 58.5 57.5" stroke="#4a4559" stroke-width="1.7" fill="none" stroke-linecap="round" />
+        <!-- Mini nubecita abrazada -->
+        <ellipse cx="55" cy="77" rx="15" ry="9.5" fill="#ffffff" />
+        <circle cx="50.5" cy="76.5" r="1.4" fill="#599fd6" />
+        <circle cx="59.5" cy="76.5" r="1.4" fill="#599fd6" />
+        <ellipse cx="48" cy="79" rx="2.2" ry="1.2" fill="#ffb7cc" />
+        <ellipse cx="62" cy="79" rx="2.2" ry="1.2" fill="#ffb7cc" />
+        <!-- Patitas abrazando la nubecita -->
+        <ellipse cx="39" cy="76" rx="6.5" ry="4.8" transform="rotate(18 39 76)" fill="#524e63" />
+        <ellipse cx="71" cy="76" rx="6.5" ry="4.8" transform="rotate(-18 71 76)" fill="#524e63" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Lógica interactiva y textos editables (ruta relativa para GitHub Pages y apertura local) -->
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1635 @@
+/* ==========================================================================
+   CARTA DE AÑO NUEVO 2027 — ESTILOS PRINCIPALES (style.css)
+   Estética: Nocturna cálida / Pastel Dreamcore / Cinnamoroll & Mapaches
+   Diseño Mobile-First, sin dependencias externas pesadas
+   ========================================================================== */
+
+:root {
+  /* Paleta Cielo Nocturno (Estado 1: Antes de abrir) */
+  --night-top: #101226;
+  --night-mid: #1c1f40;
+  --night-bottom: #2b2650;
+
+  /* Paleta Madrugada Pastel Cálida (Estado 2: Después de abrir) */
+  --dawn-top: #21224a;
+  --dawn-mid: #3a386e;
+  --dawn-lavender: #5c5087;
+  --dawn-warm: #7a638f;
+
+  /* Acentos Pastel (Cinnamoroll, Lavanda, Dorado Suave y Rosado) */
+  --cinna-blue: #a8d8ff;
+  --cinna-blue-soft: #dff1ff;
+  --cinna-blue-deep: #64a6de;
+  --pastel-lavender: #e4d4ff;
+  --pastel-pink: #ffc4d9;
+  --warm-gold: #ffe6a7;
+  --warm-gold-glow: rgba(255, 230, 167, 0.45);
+
+  /* Papel de Carta y Polaroids */
+  --paper-bg: #fffcf6;
+  --paper-warm: #fdf6ea;
+  --paper-line: rgba(168, 200, 235, 0.24);
+  --ink-main: #3c344d;
+  --ink-soft: #6a607d;
+  --ink-accent: #4d88c4;
+
+  /* Vidrio translúcido UI */
+  --glass-bg: rgba(33, 34, 70, 0.62);
+  --glass-border: rgba(215, 236, 255, 0.28);
+  --text-on-sky: #fcf9ff;
+  --text-on-sky-muted: rgba(243, 237, 255, 0.82);
+
+  /* Tipografías */
+  --font-ui: "Quicksand", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-script: "Dancing Script", cursive;
+
+  /* Sombras suaves */
+  --shadow-soft: 0 16px 40px rgba(11, 12, 30, 0.36);
+  --shadow-paper: 0 20px 55px rgba(16, 14, 38, 0.34), 0 4px 14px rgba(16, 14, 38, 0.16);
+  --shadow-polaroid: 0 16px 34px rgba(15, 13, 36, 0.32), 0 3px 10px rgba(15, 13, 36, 0.18);
+}
+
+/* Asegurar que el atributo HTML [hidden] siempre oculte elementos */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  color: var(--text-on-sky);
+  background-color: var(--night-top);
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   1. CAPAS DE CIELO, NUBES DREAMCORE Y STICKERS FLOTANTES
+   ========================================================================== */
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fondo Estado 1: Noche azulada/lavanda profunda */
+.night-backdrop {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(156, 206, 255, 0.13) 0%, transparent 56%),
+    radial-gradient(circle at 80% 18%, rgba(206, 175, 255, 0.12) 0%, transparent 45%),
+    linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 54%, var(--night-bottom) 100%);
+}
+
+/* Fondo Estado 2: Transición hacia madrugada cálida/pastel con destellos suaves */
+.dawn-backdrop {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(174, 224, 255, 0.26) 0%, transparent 52%),
+    radial-gradient(circle at 18% 72%, rgba(255, 198, 221, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 85% 78%, rgba(255, 230, 167, 0.2) 0%, transparent 50%),
+    linear-gradient(
+      180deg,
+      var(--dawn-top) 0%,
+      var(--dawn-mid) 38%,
+      var(--dawn-lavender) 74%,
+      var(--dawn-warm) 100%
+    );
+}
+
+body.state-opened .dawn-backdrop {
+  opacity: 1;
+}
+
+/* Canvas de estrellas, partículas y fuegos artificiales minimalistas */
+#sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Nubes translúcidas flotando lento */
+.dream-clouds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.dream-cloud {
+  position: absolute;
+  color: rgba(205, 228, 255, 0.08);
+  filter: blur(2px);
+  transition: color 1.5s ease;
+}
+
+body.state-opened .dream-cloud {
+  color: rgba(232, 244, 255, 0.15);
+}
+
+.cloud-1 {
+  width: 290px;
+  top: 10%;
+  left: -40px;
+  animation: floatCloudSlow 34s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+  width: 250px;
+  top: 52%;
+  right: -50px;
+  animation: floatCloudSlow 40s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-3 {
+  width: 310px;
+  bottom: 7%;
+  left: 8%;
+  animation: floatCloudSlow 46s ease-in-out infinite alternate;
+}
+
+@keyframes floatCloudSlow {
+  0% {
+    transform: translate3d(-24px, 0, 0);
+  }
+  100% {
+    transform: translate3d(36px, -10px, 0);
+  }
+}
+
+/* Stickers flotantes sutiles (Estado 2: estrellas, nubecitas y huellitas de mapache) */
+.floating-stickers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1.4s ease 0.3s;
+}
+
+body.state-opened .floating-stickers {
+  opacity: 1;
+}
+
+.ambient-sticker {
+  position: absolute;
+  display: inline-flex;
+  filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.16));
+  animation: stickerFloat 8s ease-in-out infinite;
+}
+
+.st-1 { top: 14%; left: 6%; animation-duration: 9s; }
+.st-2 { top: 28%; right: 7%; animation-duration: 11s; animation-delay: -2s; }
+.st-3 { top: 48%; left: 5%; animation-duration: 7.5s; animation-delay: -4s; }
+.st-4 { top: 66%; right: 6%; animation-duration: 10s; animation-delay: -1.5s; }
+.st-5 { bottom: 16%; left: 8%; animation-duration: 12s; animation-delay: -3s; }
+.st-6 { top: 19%; right: 18%; animation-duration: 8.5s; animation-delay: -5s; }
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+/* Capa de chispitas al tocar el fondo */
+#click-sparkles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.tap-sparkle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: tapSparklePop 850ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes tapSparklePop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+  }
+}
+
+/* ==========================================================================
+   2. REPRODUCTOR DE MÚSICA MINIMALISTA (VINILO GIRATORIO)
+   ========================================================================== */
+
+.music-widget {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 90;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.music-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(10, 10, 28, 0.32);
+}
+
+.music-play-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #243654;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.music-play-btn:hover {
+  transform: scale(1.07);
+}
+
+.music-play-btn:focus-visible,
+.volume-toggle-btn:focus-visible {
+  outline: 2px solid var(--cinna-blue);
+  outline-offset: 2px;
+}
+
+/* Pulso suave cuando el navegador bloquea autoplay para invitar a tocar Play */
+.music-play-btn.needs-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--cinna-blue);
+  animation: musicPulseRing 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes musicPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+/* Disco de vinilo pastel */
+.vinyl-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #ffb7cc 0 18%, #dff2ff 19% 33%, #2b3154 34% 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  animation: vinylSpin 5.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-widget.is-playing .vinyl-disc {
+  animation-play-state: running;
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(205, 232, 255, 0.26);
+}
+
+@keyframes vinylSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.play-state-icon {
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2f3b66;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(15, 18, 40, 0.25);
+}
+
+.icon-pause {
+  display: none;
+}
+
+.music-widget.is-playing .icon-play {
+  display: none;
+}
+
+.music-widget.is-playing .icon-pause {
+  display: block;
+}
+
+.music-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  max-width: 126px;
+}
+
+.music-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #f6fbff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-status {
+  font-size: 0.67rem;
+  color: var(--cinna-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.volume-toggle-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e9f5ff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.volume-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.volume-drawer {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 0.28s ease, opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+}
+
+.music-widget.volume-open .volume-drawer {
+  width: 68px;
+  opacity: 1;
+  margin-right: 4px;
+}
+
+.volume-slider {
+  width: 64px;
+  height: 4px;
+  accent-color: var(--cinna-blue);
+  cursor: pointer;
+}
+
+/* En pantallas medianas/grandes, dejar el control de volumen accesible al pasar el cursor también */
+@media (min-width: 768px) {
+  .music-pill:hover .volume-drawer {
+    width: 74px;
+    opacity: 1;
+    margin-right: 4px;
+  }
+}
+
+/* ==========================================================================
+   3. CONTENEDOR PRINCIPAL Y ESTADO 1 (PANTALLA DEL SOBRE CERRADO)
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.envelope-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 76px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.envelope-stage.stage-exit {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.97);
+  pointer-events: none;
+}
+
+.year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(174, 224, 255, 0.14);
+  border: 1px solid rgba(196, 232, 255, 0.3);
+  color: var(--cinna-blue-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.sparkle-dot {
+  color: var(--warm-gold);
+  animation: gentleTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.envelope-heading {
+  font-size: clamp(1.38rem, 5vw, 1.95rem);
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 440px;
+  line-height: 1.3;
+  text-shadow: 0 4px 20px rgba(168, 216, 255, 0.28);
+  margin-bottom: 8px;
+}
+
+.envelope-subtext {
+  font-size: 0.94rem;
+  color: var(--text-on-sky-muted);
+  max-width: 360px;
+  margin-bottom: 58px;
+}
+
+/* Escena interactiva del Sobre + Mapache asomándose */
+.envelope-scene {
+  position: relative;
+  width: min(306px, 84vw);
+  height: 204px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  margin-bottom: 34px;
+  animation: envelopeHoverFloat 4.2s ease-in-out infinite;
+}
+
+.envelope-scene:focus-visible {
+  outline: 3px solid var(--cinna-blue);
+  outline-offset: 12px;
+  border-radius: 16px;
+}
+
+@keyframes envelopeHoverFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.envelope-floor-shadow {
+  position: absolute;
+  bottom: -22px;
+  left: 12%;
+  right: 12%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(8, 9, 25, 0.55) 0%, transparent 72%);
+  filter: blur(4px);
+}
+
+/* Mapache tierno asomándose en la esquina superior derecha del sobre */
+.peeking-raccoon {
+  position: absolute;
+  top: -58px;
+  right: 10px;
+  z-index: 1;
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  filter: drop-shadow(0 6px 12px rgba(12, 13, 32, 0.35));
+}
+
+.envelope-scene:hover .peeking-raccoon,
+.envelope-scene:focus-visible .peeking-raccoon {
+  transform: translateY(-7px) rotate(4deg);
+}
+
+.envelope-scene.is-opening .peeking-raccoon {
+  transform: translate(20px, -12px) rotate(12deg);
+}
+
+/* Contenedor 3D del sobre */
+.envelope-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+  z-index: 2;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #9acbf4 0%, #bedfff 100%);
+  box-shadow: var(--shadow-soft), 0 0 36px rgba(168, 216, 255, 0.22);
+  z-index: 1;
+}
+
+/* Hoja de papel dentro del sobre que se desliza hacia arriba al abrir */
+.envelope-letter-sheet {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  bottom: 14px;
+  background: linear-gradient(180deg, #fffefb 0%, #fdf5e8 100%);
+  border-radius: 10px;
+  padding: 16px 18px;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(34, 46, 78, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(174, 214, 255, 0.45);
+  transition: transform 0.82s cubic-bezier(0.25, 1, 0.4, 1) 0.56s;
+}
+
+.mini-sheet-header {
+  margin-bottom: 6px;
+}
+
+.mini-cloud-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cinna-blue-deep);
+  background: #eaf6ff;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.mini-sheet-title {
+  font-family: var(--font-script);
+  font-size: 1.28rem;
+  color: var(--ink-main);
+  margin-bottom: 10px;
+}
+
+.mini-sheet-lines {
+  width: 82%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mini-sheet-lines span {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(145, 186, 228, 0.32);
+}
+
+.mini-sheet-lines span:last-child {
+  width: 62%;
+  margin: 0 auto;
+}
+
+/* Bolsillo frontal del sobre */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pocket-side {
+  position: absolute;
+  inset: 0;
+}
+
+.pocket-left {
+  background: linear-gradient(135deg, #eef7ff 0%, #d4ebff 100%);
+  clip-path: polygon(0 0, 53% 54%, 0 100%);
+}
+
+.pocket-right {
+  background: linear-gradient(225deg, #e7f3ff 0%, #cbe6ff 100%);
+  clip-path: polygon(100% 0, 47% 54%, 100% 100%);
+}
+
+.pocket-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f8fcff 0%, #dff0ff 100%);
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  filter: drop-shadow(0 -3px 6px rgba(74, 118, 168, 0.12));
+}
+
+.envelope-corner-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6ea7d8;
+  opacity: 0.85;
+}
+
+/* Solapa superior 3D */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition:
+    transform 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.22s,
+    z-index 0s linear 0.5s;
+}
+
+.flap-front,
+.flap-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 50% 59%, 100% 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-front {
+  background: linear-gradient(180deg, #ffffff 0%, #d8ecff 100%);
+  filter: drop-shadow(0 4px 8px rgba(55, 92, 138, 0.16));
+}
+
+.flap-back {
+  background: linear-gradient(180deg, #b8ddff 0%, #cfe8ff 100%);
+  transform: rotateX(180deg);
+}
+
+/* Sello decorativo inspirado en Cinnamoroll */
+.cinnamoroll-seal {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  filter: drop-shadow(0 6px 12px rgba(42, 74, 118, 0.28));
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.36s ease 0.1s;
+}
+
+.envelope-scene:hover .cinnamoroll-seal {
+  transform: translate(-50%, -50%) scale(1.08) rotate(-4deg);
+}
+
+/* --- COREOGRAFÍA 3D AL ABRIR EL SOBRE --- */
+.envelope-scene.is-opening {
+  animation: none;
+  pointer-events: none;
+}
+
+/* 1) El sello se suelta suavemente */
+.envelope-scene.is-opening .cinnamoroll-seal {
+  transform: translate(-50%, -22%) scale(1.2) rotate(14deg);
+  opacity: 0;
+}
+
+/* 2) La solapa gira 180 grados en 3D y pasa detrás de la carta */
+.envelope-scene.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* 3) La carta se desliza hacia arriba */
+.envelope-scene.is-opening .envelope-letter-sheet {
+  transform: translateY(-108px) scale(1.03);
+}
+
+/* Botón inferior para abrir la carta */
+.open-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, rgba(168, 216, 255, 0.92) 0%, rgba(217, 200, 255, 0.92) 100%);
+  color: #1f2247;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(145, 198, 255, 0.3);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.open-cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(168, 216, 255, 0.42);
+}
+
+.open-cta-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .envelope-scene {
+    width: 340px;
+    height: 224px;
+  }
+}
+
+/* ==========================================================================
+   4. ESTADO 2: EXPERIENCIA ABIERTA Y LA CARTA PRINCIPAL
+   ========================================================================== */
+
+.letter-experience {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 74px 16px 105px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-experience.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-header {
+  display: flex;
+  justify-content: center;
+}
+
+.dawn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 245, 220, 0.36);
+  backdrop-filter: blur(10px);
+  color: #fffaf0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 20px rgba(25, 20, 52, 0.2);
+}
+
+/* Hoja de papel cálido */
+.letter-paper {
+  position: relative;
+  background-color: var(--paper-bg);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      var(--paper-line) 31px,
+      var(--paper-line) 32px
+    );
+  color: var(--ink-main);
+  border-radius: 24px;
+  padding: 30px 22px 28px;
+  box-shadow: var(--shadow-paper);
+  border: 2px solid rgba(215, 236, 255, 0.85);
+  overflow: hidden;
+}
+
+/* Borde interior punteado delicado estilo papelería */
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 17px;
+  border: 1.5px dashed rgba(154, 203, 244, 0.42);
+  pointer-events: none;
+}
+
+.paper-top-trim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.trim-line {
+  flex: 1;
+  max-width: 90px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #b3dcff, transparent);
+}
+
+.letter-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.letter-date {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink-accent);
+}
+
+.letter-stamp-tag {
+  background: #edf6ff;
+  color: #4f88c2;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.letter-greeting {
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 6vw, 2.45rem);
+  color: #362e49;
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: clamp(0.98rem, 2.8vw, 1.07rem);
+  color: var(--ink-main);
+  line-height: 1.78;
+}
+
+/* Fade-in progresivo por párrafos */
+.letter-paragraph {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.letter-paragraph.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-footer {
+  margin-top: 26px;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.letter-closing {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.letter-signature {
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 5vw, 2.05rem);
+  color: var(--ink-accent);
+}
+
+.letter-ps {
+  margin-top: 24px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff8ff 0%, #f7efff 100%);
+  border: 1px solid rgba(168, 212, 255, 0.5);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #4d4563;
+}
+
+.ps-icon {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .letter-paper {
+    padding: 42px 46px 38px;
+  }
+}
+
+/* ==========================================================================
+   5. SECCIÓN DE FOTOS TIPO POLAROID (3D FLIP + WASHI TAPE)
+   ========================================================================== */
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 6vw, 2.45rem);
+  color: #fffaf2;
+  text-shadow: 0 3px 14px rgba(20, 16, 48, 0.32);
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-on-sky-muted);
+}
+
+.polaroid-desk {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  justify-items: center;
+  align-items: start;
+  padding: 8px 4px;
+}
+
+@media (min-width: 620px) {
+  .polaroid-desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.polaroid-wrapper {
+  width: min(286px, 88vw);
+  perspective: 1200px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.polaroid-wrapper.tilt-left {
+  transform: rotate(-3.2deg);
+}
+
+.polaroid-wrapper.tilt-right {
+  transform: rotate(3.2deg);
+}
+
+.polaroid-wrapper:hover {
+  transform: rotate(0deg) translateY(-6px);
+  z-index: 5;
+}
+
+.polaroid-wrapper:focus-visible {
+  outline: 3px solid var(--cinna-blue);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+.polaroid-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+.polaroid-wrapper.is-flipped .polaroid-inner {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  width: 100%;
+  border-radius: 10px;
+  background: #fffefa;
+  padding: 14px 14px 18px;
+  box-shadow: var(--shadow-polaroid);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.polaroid-front {
+  position: relative;
+}
+
+.polaroid-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fffdf8 0%, #f8f2e7 100%);
+}
+
+/* Cinta adhesiva (Washi Tape) en CSS */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 102px;
+  height: 26px;
+  z-index: 6;
+  opacity: 0.88;
+  box-shadow: 0 2px 6px rgba(25, 25, 50, 0.14);
+  clip-path: polygon(
+    3% 0%, 97% 2%, 100% 18%, 98% 38%, 100% 60%, 97% 82%, 99% 100%,
+    2% 98%, 0% 78%, 3% 56%, 0% 34%, 2% 14%
+  );
+}
+
+.tape-sky {
+  transform: translateX(-50%) rotate(-2.5deg);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(168, 216, 255, 0.85) 0 8px,
+      rgba(225, 243, 255, 0.9) 8px 16px
+    );
+}
+
+.tape-lavender {
+  transform: translateX(-50%) rotate(2.8deg);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(225, 198, 255, 0.85) 0 8px,
+      rgba(255, 214, 232, 0.9) 8px 16px
+    );
+}
+
+/* Marco cuadrado de la foto Polaroid */
+.polaroid-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #272b52;
+  margin-bottom: 13px;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.polaroid-photo-box.has-media .polaroid-img {
+  opacity: 1;
+}
+
+.polaroid-wrapper:hover .polaroid-photo-box.has-media .polaroid-img {
+  transform: scale(1.03);
+}
+
+/* Placeholder visual limpio en CSS/SVG cuando aún no está el archivo .jpg */
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+
+.polaroid-photo-box.has-media .photo-placeholder {
+  display: none;
+}
+
+.placeholder-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder-badge {
+  position: relative;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(20, 22, 48, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.polaroid-caption-wrap {
+  padding: 0 4px;
+  color: var(--ink-main);
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #372f4a;
+  margin-bottom: 6px;
+}
+
+.polaroid-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.flip-hint-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-accent);
+  background: #edf6ff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Reverso de la Polaroid (recuerdo secreto) */
+.polaroid-back-paper {
+  flex: 1;
+  border: 1.5px dashed rgba(150, 185, 225, 0.55);
+  border-radius: 7px;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  color: var(--ink-main);
+  position: relative;
+}
+
+.back-stamp {
+  align-self: flex-end;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #5b97cf;
+  background: #eaf5ff;
+  border: 1px solid #bee0ff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.polaroid-secret-title {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8c7fa6;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.polaroid-secret-text {
+  font-family: var(--font-hand);
+  font-size: 1.34rem;
+  line-height: 1.35;
+  color: #3a314e;
+  margin: auto 0;
+  padding: 8px 2px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.back-return-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-accent);
+}
+
+/* ==========================================================================
+   6. ESPACIO PARA GIFS / CLIPS ANIMADOS
+   ========================================================================== */
+
+.clips-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  justify-items: center;
+}
+
+.clips-grid.two-clips {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .clips-grid.two-clips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.clip-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 252, 246, 0.13);
+  border: 1.5px solid rgba(220, 238, 255, 0.34);
+  border-radius: 22px;
+  padding: 12px 12px 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
+}
+
+.clip-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #22254a;
+}
+
+.clip-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.clip-window.has-media .clip-media {
+  opacity: 1;
+}
+
+.clip-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.clip-window.has-media .clip-placeholder {
+  display: none;
+}
+
+.clip-placeholder-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Micro-animaciones suaves dentro del SVG placeholder del GIF */
+.svg-bob-left {
+  animation: svgBob 3s ease-in-out infinite;
+}
+
+.svg-bob-right {
+  animation: svgBob 3s ease-in-out infinite 0.5s;
+}
+
+.svg-pulse-star {
+  transform-origin: 160px 109px;
+  animation: gentleTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes svgBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.clip-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.28rem;
+  color: #fff9f0;
+}
+
+/* ==========================================================================
+   7. CIERRE Y BOTONES DE ACCIÓN FINAL
+   ========================================================================== */
+
+.closing-footer {
+  margin-top: 6px;
+}
+
+.closing-card {
+  text-align: center;
+  padding: 26px 20px;
+  border-radius: 22px;
+  background: rgba(29, 28, 60, 0.48);
+  border: 1px solid rgba(220, 236, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.closing-wish {
+  font-family: var(--font-script);
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  color: var(--warm-gold);
+  margin-bottom: 8px;
+}
+
+.closing-tip {
+  font-size: 0.84rem;
+  color: var(--text-on-sky-muted);
+  max-width: 450px;
+  margin: 0 auto 20px;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sparkle-burst-btn,
+.replay-envelope-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sparkle-burst-btn {
+  border: 1px solid rgba(255, 235, 180, 0.55);
+  background: linear-gradient(135deg, rgba(255, 230, 167, 0.92), rgba(255, 198, 221, 0.92));
+  color: #2c2342;
+  box-shadow: 0 6px 18px rgba(255, 214, 165, 0.25);
+}
+
+.sparkle-burst-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 214, 165, 0.36);
+}
+
+.replay-envelope-btn {
+  border: 1px solid rgba(205, 232, 255, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  color: #f7fbff;
+}
+
+.replay-envelope-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.sparkle-burst-btn:focus-visible,
+.replay-envelope-btn:focus-visible {
+  outline: 2px solid var(--cinna-blue);
+  outline-offset: 3px;
+}
+
+/* Bloques que aparecen suavemente al hacer scroll */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-block.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   8. STICKER INTERACTIVO EN LA ESQUINA (MAPACHE + NUBECITA CINNAMOROLL)
+   ========================================================================== */
+
+.mascot-corner {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.mascot-sticker-btn {
+  pointer-events: auto;
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 16px rgba(12, 12, 32, 0.4));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: mascotIdleBob 4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot-sticker-btn:hover {
+  transform: scale(1.09) rotate(-3deg);
+}
+
+.mascot-sticker-btn:focus-visible {
+  outline: 3px solid var(--cinna-blue);
+  outline-offset: 4px;
+}
+
+.mascot-sticker-btn.boing {
+  animation: mascotBoing 0.52s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+@keyframes mascotIdleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes mascotBoing {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.2) rotate(-8deg); }
+  70% { transform: scale(0.94) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.mascot-ping {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--warm-gold);
+  color: #362a4d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  animation: gentleTwinkle 2s ease-in-out infinite;
+}
+
+/* Globito de diálogo del easter egg */
+.mascot-bubble {
+  pointer-events: auto;
+  position: relative;
+  max-width: min(260px, 78vw);
+  background: #fffdf8;
+  color: var(--ink-main);
+  border: 2px solid var(--cinna-blue);
+  border-radius: 18px 18px 4px 18px;
+  padding: 11px 28px 11px 14px;
+  box-shadow: 0 12px 28px rgba(13, 14, 36, 0.35);
+  animation: bubblePopIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bubblePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mascot-bubble-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.mascot-bubble-close {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(168, 216, 255, 0.3);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.mascot-bubble-close:hover {
+  background: rgba(168, 216, 255, 0.6);
+}
+
+/* ==========================================================================
+   9. ACCESIBILIDAD: PREFERS-REDUCED-MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dream-cloud,
+  .ambient-sticker,
+  .envelope-scene,
+  .sparkle-dot,
+  .vinyl-disc,
+  .mascot-sticker-btn,
+  .mascot-ping,
+  .svg-bob-left,
+  .svg-bob-right,
+  .svg-pulse-star,
+  .music-play-btn.needs-pulse::after {
+    animation: none !important;
+  }
+
+  .dawn-backdrop,
+  .envelope-flap,
+  .envelope-letter-sheet,
+  .cinnamoroll-seal,
+  .polaroid-inner,
+  .letter-experience,
+  .letter-paragraph,
+  .reveal-block {
+    transition-duration: 0.15s !important;
+    transition-delay: 0s !important;
+  }
+}
