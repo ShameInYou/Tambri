@@ -25,7 +25,7 @@ const CONFIG = {
   // 3. Contenido principal de la Carta
   carta: {
     fecha: "1 de enero de 2027",
-    saludo: "Querida mejor amiga,",
+    saludo: "Querida Tamitami,",
     // Cada texto dentro de esta lista será un párrafo con aparición suave progresiva:
     parrafos: [
       "Si estás leyendo esto, significa que se tendrás que soportarme este nuevo año: No quería dejar pasar esta noche sin escribirte algo especial para agradecerte por ser tan buena conmigo, eres la persona que hace que hasta los días más pesados sean bonitos.",
