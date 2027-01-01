@@ -28,7 +28,7 @@ const CONFIG = {
     saludo: "Querida Tamitami,",
     // Cada texto dentro de esta lista será un párrafo con aparición suave progresiva:
     parrafos: [
-      "Si estás leyendo esto, significa que se tendrás que soportarme este nuevo año: No quería dejar pasar esta noche sin escribirte algo especial para agradecerte por ser tan buena conmigo, eres la persona que hace que hasta los días más pesados sean bonitos.",
+      "Si estás leyendo esto, significa que tendrás que soportarme este nuevo año: No quería dejar pasar esta noche sin escribirte algo especial para agradecerte por ser tan buena conmigo, eres la persona que hace que hasta los días más pesados sean bonitos.",
       "Gracias por cada conversación interminable, por las bromas y por escucharme siempre con tanto cariño. Mirar hacia atrás y ver todo lo que compartimos me hace sentir inmensamente afortunado de tenerte en mi vida.",
       "Para este 2027 te deseo noches tranquilas, sueños cumplidos, muchas aventuras nuevas y momentos que te hagan sonreír muuucho. Ya sabes que te tengo un cariño inmenso, espero de corazón que sigamos coleccionando recuerdos inolvidables.",
       "Pase lo que pase en este nuevo año, recuerda que aquí voy a estar siempre caminando a tu lado, aunque estemos lejos, y celebrando cada uno de tus logros. ¡Feliz Año Nuevo!"
